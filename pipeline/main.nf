@@ -73,12 +73,9 @@ process DOWNLOAD {
 
         tag "${sample}"
 
-        publishDir "${params.outdir}/cellranger_metrics", mode: 'copy',
-            pattern: "${sample}/outs/metrics_summary.csv",
-            saveAs: { "${sample}_metricSummary.csv" }
-        publishDir "${params.outdir}/cellranger_web", mode: 'copy',
-            pattern: "${sample}/outs/web_summary.html",
-            saveAs: { "${sample}_web_summary.html" }
+        publishDir "${params.outdir}/cellranger_metrics_per_sample", mode: 'copy',
+            pattern: "**/*.{csv,html}",
+            saveAs: { fn -> "${sample}_${file(fn).name}" }
 
         input:
         tuple val(sample), path(fastq_dir)
@@ -115,6 +112,52 @@ process DOWNLOAD {
         """
     }
 
+
+process SPLIT_BAM {
+    tag "${sample}"
+
+    input:
+    tuple val(sample), path(outs)
+
+    output:
+    tuple val(sample), path("split"),                  emit: split_dir
+    tuple val(sample), path("${sample}.mito_sorted.bam*"),    emit: mito_bam     // stays in work/
+
+    script:
+    """
+    # cell barcodes need to be unzipped for subsetbam to accept as input
+    gunzip < ${outs}/filtered_feature_bc_matrix/barcodes.tsv.gz > barcodes.tsv
+
+    # 1. extract mito reads, sort and index them
+    samtools view -@ ${task.cpus} -b ${outs}/possorted_genome_bam.bam ${params.mito_name} > mito.bam
+    samtools sort -@ ${task.cpus} -O bam -o mito_sorted.bam mito.bam
+    samtools index mito_sorted.bam
+
+    # 2. keep reads from called cells only (cells w valid 10x bc's)
+    ${params.subsetbam_path} --bam mito_sorted.bam --bam-tag ${params.bam_tag} \\
+        --cell-barcodes barcodes.tsv --cores ${task.cpus} --log-level info --out-bam mito_cells.bam
+
+    # 3. sort by cell barcode (the split script requires this)
+    samtools sort -@ ${task.cpus} -t ${params.bam_tag}:Z -o mito_cells_bc_sorted.bam mito_cells.bam
+
+    # 4. split to one BAM per cell, all stored in dir
+    mkdir split
+    splitBamScript.py mito_cells_bc_sorted.bam ${params.bam_tag} split
+
+    # free space on ephemeral: only split/ is passed on
+    # retain mito_sorted.bam and .bam.bai in work/
+    rm -f mito.bam mito_cells.bam mito_cells_bc_sorted.bam
+    """
+
+    stub:
+    """
+    mkdir split
+    touch split/CB-AAACCTGAGAAACCAT-1.bam split/CB-AAACCTGAGAAACCGC-1.bam
+    touch ${sample}.mito_sorted.bam ${sample}.mito_sorted.bam.bai
+    """
+}
+
+
 workflow {
 
     // read the sample, srr pairs (with optional extra args to introduce manual stops -- TODO)
@@ -142,4 +185,7 @@ workflow {
     CELLRANGER_COUNT(RENAME.out.fastq_dir, file(params.transcriptome))
     CELLRANGER_COUNT.out.outs.view()
 
+    // split output bam files
+    SPLIT_BAM(CELLRANGER_COUNT.out.outs)
+    SPLIT_BAM.out.split_dir.view()
 }

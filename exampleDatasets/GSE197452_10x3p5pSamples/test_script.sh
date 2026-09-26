@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -N nf_exampleDataset
 #PBS -l select=1:ncpus=1:mem=4gb
-#PBS -l walltime=48:00:00
+#PBS -l walltime=5:00:00
 
 cd $PBS_O_WORKDIR
 module load Nextflow/25.10.2
