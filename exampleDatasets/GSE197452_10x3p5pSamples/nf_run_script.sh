@@ -14,6 +14,6 @@ module load Nextflow/25.10.2
 #     -c dataset.config
 
 nextflow run ~/scMitoCrypt-nextflow/pipeline/main.nf -profile pbs \
-    --samplesheet sample_list.csv --outdir results_sh \ 
-    -work-dir "$EPHEMERAL/nf-work/$(basename $PWD)-script/" \ 
+    --samplesheet sample_list.csv --outdir results_sh \
+    -work-dir "$EPHEMERAL/nf-work/$(basename $PWD)-script/" \
     -resume

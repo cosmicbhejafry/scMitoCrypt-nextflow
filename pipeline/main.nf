@@ -69,6 +69,52 @@ process DOWNLOAD {
        """
    }
 
+   process CELLRANGER_COUNT {
+
+        tag "${sample}"
+
+        publishDir "${params.outdir}/cellranger_metrics", mode: 'copy',
+            pattern: "${sample}/outs/metrics_summary.csv",
+            saveAs: { "${sample}_metricSummary.csv" }
+        publishDir "${params.outdir}/cellranger_web", mode: 'copy',
+            pattern: "${sample}/outs/web_summary.html",
+            saveAs: { "${sample}_web_summary.html" }
+
+        input:
+        tuple val(sample), path(fastq_dir)
+        path transcriptome
+
+        output:
+        tuple val(sample), path("${sample}/outs"), emit: outs
+        path "${sample}/outs/metrics_summary.csv"
+        path "${sample}/outs/web_summary.html"
+        
+        script:
+        // written for Cell Ranger 7.x (BAM created by default).
+        // Cell Ranger 8+: add  --create-bam=true (otherwise no BAM generated)
+        """
+        cellranger count \\
+            --id=${sample} \\
+            --transcriptome=${transcriptome} \\
+            --fastqs=${fastq_dir} \\
+            --sample=${sample} \\
+            --localcores=${task.cpus} \\
+            --localmem=${task.memory.toGiga() - 4} \\
+            --nosecondary
+        """
+        // setting local mem to 124gb instead of 128 so 10x doesnt exceed job mem.
+        // we rename using sample / gsm rather than srr's to be able to combine multiple srr's for same sample
+
+        stub:
+        """
+        mkdir -p ${sample}/outs/filtered_feature_bc_matrix
+        touch ${sample}/outs/possorted_genome_bam.bam ${sample}/outs/possorted_genome_bam.bam.bai
+        touch ${sample}/outs/metrics_summary.csv ${sample}/outs/web_summary.html
+        touch ${sample}/outs/filtered_feature_bc_matrix/barcodes.tsv.gz
+        touch ${sample}/outs/filtered_feature_bc_matrix.h5
+        """
+    }
+
 workflow {
 
     // read the sample, srr pairs (with optional extra args to introduce manual stops -- TODO)
@@ -89,7 +135,11 @@ workflow {
     per_sample.view()
 
     // rename srrs per sample in the 10x output
-    RENAME(per_sample)
-    
+    RENAME(per_sample)    
     RENAME.out.fastq_dir.view()
+
+    // run aligner on renamed files    
+    CELLRANGER_COUNT(RENAME.out.fastq_dir, file(params.transcriptome))
+    CELLRANGER_COUNT.out.outs.view()
+
 }
