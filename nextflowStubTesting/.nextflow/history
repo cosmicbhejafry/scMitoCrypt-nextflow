@@ -1,0 +1,1 @@
+2026-09-26 12:30:13	8.2s	magical_archimedes	OK	7f59b13b84d3acba81fee728be1e3363	90f6e26d-4926-488a-8991-955e4504109d	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub -resume -work-dir /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing

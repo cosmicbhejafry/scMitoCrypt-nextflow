@@ -1,7 +1,0 @@
-2026-09-25 23:51:42	939ms	determined_mendel	OK	63eefe83302391cea9d9edf712ffa960	871e6fb5-90f9-477f-bf61-3d5cb31deda0	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf
-2026-09-26 00:06:34	-	elated_kowalevski	-	53d675bb2834e5fb4150ac495e720479	c670b73b-2494-47b2-9eac-1bfcb6b7e7d4	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf --stub
-2026-09-26 00:06:57	56m 49s	pensive_coulomb	ERR	fa31386ac5820098b44f7fb3a26f14b4	52f13e61-b95d-4c10-8ed3-be58edbea4d2	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf --stub
-2026-09-26 00:10:29	4.9s	fervent_ride	OK	fa31386ac5820098b44f7fb3a26f14b4	6f5b1bbe-aed2-4eee-b82f-606648f5395e	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub
-2026-09-26 00:29:01	1.6s	adoring_mahavira	ERR	33523c73eebd8901b44c10456dc6d6ae	a1af86a0-556d-4730-9e93-84056dc965b8	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub
-2026-09-26 00:29:29	3.7s	focused_rutherford	OK	33523c73eebd8901b44c10456dc6d6ae	91dc39e2-17f9-428b-b5b6-592c8dbbc4b2	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub
-2026-09-26 11:34:42	9.8s	hopeful_stallman	OK	3f62872ca40e9cd8e2396649ab6edd50	5b620fde-7884-4874-abbc-a9ffda252f89	nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub

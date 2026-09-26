@@ -34,21 +34,54 @@ process DOWNLOAD {
     """
 }
 
+   process RENAME {
+       tag "${sample}"
+       publishDir "${params.outdir}/rename_reports", mode: 'copy', pattern: '*.tsv'
+
+       input:
+       tuple val(sample), val(srrs), path(fastqs)
+
+       output:
+       tuple val(sample), path("renamed"), emit: fastq_dir
+       path "${sample}_rename.tsv",        emit: report
+
+       script:
+       """
+       rename_10x.py --sample ${sample} --srrs ${srrs.join(',')} \\
+           --outdir renamed --report ${sample}_rename.tsv ${fastqs}
+       """
+
+       stub:
+       """
+       mkdir renamed
+       touch renamed/${sample}_S1_L001_R1_001.fastq.gz renamed/${sample}_S1_L001_R2_001.fastq.gz
+       touch ${sample}_rename.tsv
+       """
+   }
+
 workflow {
+
+    // read the sample, srr pairs (with optional extra args to introduce manual stops -- TODO)
     srrs = Channel.fromPath(params.samplesheet)
         .splitCsv(header: true)
         .map { row -> tuple(row.sample, row.srr) }
 
     srrs.view() // comment out after testing
 
+    // download the srrs 
     DOWNLOAD(srrs)
-
     DOWNLOAD.out.view() // comment out after testing
 
+    // group srs per sample 
     per_sample = DOWNLOAD.out.groupTuple()
         .map { sample, srr_list, files -> tuple(sample, srr_list, files.flatten()) }
 
     per_sample.view()
+
+    // rename srrs per sample in the 10x output
+    RENAME(per_sample)
+    
+    RENAME.out.fastq_dir.view()
 }
 
 // beforeScript = 'eval "$(~/anaconda3/bin/conda shell.bash hook)"'

@@ -1,0 +1,83 @@
+Sept-26 12:30:12.309 [main] DEBUG nextflow.cli.Launcher - $> nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -stub -resume -work-dir /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing
+Sept-26 12:30:12.365 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.2
+Sept-26 12:30:12.387 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/rds/general/user/hpj22/home/.nextflow/plugins; core-plugins: nf-amazon@3.4.2,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.3,nf-wave@1.16.1
+Sept-26 12:30:12.407 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Sept-26 12:30:12.408 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Sept-26 12:30:12.410 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Sept-26 12:30:12.424 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Sept-26 12:30:12.537 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Sept-26 12:30:12.562 [main] DEBUG nextflow.config.ConfigBuilder - Found config base: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
+Sept-26 12:30:12.565 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
+Sept-26 12:30:12.587 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
+Sept-26 12:30:12.994 [main] WARN  nextflow.config.ConfigBuilder - It appears you have never run this project before -- Option `-resume` is ignored
+Sept-26 12:30:13.003 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Sept-26 12:30:13.003 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Sept-26 12:30:13.015 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /rds/general/user/hpj22/home/.nextflow/secrets/store.json
+Sept-26 12:30:13.018 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@32e652b6] - activable => nextflow.secret.LocalSecretsProvider@32e652b6
+Sept-26 12:30:13.027 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 by global default
+Sept-26 12:30:13.039 [main] DEBUG nextflow.cli.CmdRun - Launching `/rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf` [magical_archimedes] DSL2 - revision: 7f59b13b84
+Sept-26 12:30:13.079 [main] DEBUG nextflow.Session - Session UUID: 90f6e26d-4926-488a-8991-955e4504109d
+Sept-26 12:30:13.079 [main] DEBUG nextflow.Session - Run name: magical_archimedes
+Sept-26 12:30:13.079 [main] DEBUG nextflow.Session - Executor pool size: 64
+Sept-26 12:30:13.086 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Sept-26 12:30:13.090 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=192; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 12:30:13.125 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.2 build 10555
+  Created: 28-11-2025 19:24 UTC (19:24 BST)
+  System: Linux 4.18.0-553.76.1.el8_10.x86_64
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 25+36-LTS
+  Encoding: UTF-8 (UTF-8)
+  Process: 3253884@login-bi [2a0c:5bc0:89:a11:ba3f:d2ff:fe69:c0b6]
+  CPUs: 64 - Mem: 32 GB (23.4 GB) - Swap: 0 (0)
+Sept-26 12:30:13.145 [main] DEBUG nextflow.Session - Work-dir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing [gpfs]
+Sept-26 12:30:13.184 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Sept-26 12:30:13.192 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Sept-26 12:30:13.195 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Sept-26 12:30:13.226 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Sept-26 12:30:13.233 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 65; maxThreads: 1000
+Sept-26 12:30:13.306 [main] DEBUG nextflow.Session - Session start
+Sept-26 12:30:13.625 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Sept-26 12:30:13.795 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:DOWNLOAD` matches process DOWNLOAD
+Sept-26 12:30:13.805 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Sept-26 12:30:13.805 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 12:30:13.813 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Sept-26 12:30:13.819 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=64; memory=32 GB; capacity=64; pollInterval=100ms; dumpInterval=5m
+Sept-26 12:30:13.821 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Sept-26 12:30:13.840 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'DOWNLOAD': maxForks=4; fair=false; array=0
+Sept-26 12:30:13.874 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:RENAME` matches process RENAME
+Sept-26 12:30:13.875 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Sept-26 12:30:13.876 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 12:30:13.877 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'RENAME': maxForks=0; fair=false; array=0
+Sept-26 12:30:13.881 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: RENAME, DOWNLOAD
+Sept-26 12:30:13.888 [main] WARN  nextflow.Session - There's no process matching config selector: CELLRANGER_COUNT
+Sept-26 12:30:13.891 [main] DEBUG nextflow.Session - Igniting dataflow network (3)
+Sept-26 12:30:13.896 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > DOWNLOAD
+Sept-26 12:30:13.897 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RENAME
+Sept-26 12:30:13.897 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_525beaea1ae705ab: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf
+Sept-26 12:30:13.897 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Sept-26 12:30:13.897 [main] DEBUG nextflow.Session - Session await
+Sept-26 12:30:13.999 [Actor Thread 20] DEBUG nextflow.conda.CondaCache - conda found local env for environment=/rds/general/user/hpj22/home/anaconda3/envs/sratest; path=/rds/general/user/hpj22/home/anaconda3/envs/sratest
+Sept-26 12:30:14.056 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 12:30:14.058 [Task submitter] INFO  nextflow.Session - [51/50b48b] Submitted process > DOWNLOAD (GSM6297380:SRR20002548)
+Sept-26 12:30:14.065 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 12:30:14.066 [Task submitter] INFO  nextflow.Session - [5d/81f464] Submitted process > DOWNLOAD (GSM6297378:SRR20002551)
+Sept-26 12:30:20.822 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 2; name: DOWNLOAD (GSM6297380:SRR20002548); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing/51/50b48bf06cea3e9667fb5575dee294]
+Sept-26 12:30:20.823 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=192; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 12:30:20.825 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: DOWNLOAD (GSM6297378:SRR20002551); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing/5d/81f464eff6936f5f6d5137d7c79a74]
+Sept-26 12:30:20.866 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 12:30:20.866 [Task submitter] INFO  nextflow.Session - [10/d75d82] Submitted process > RENAME (GSM6297378)
+Sept-26 12:30:20.870 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 12:30:20.870 [Task submitter] INFO  nextflow.Session - [0a/d43323] Submitted process > RENAME (GSM6297380)
+Sept-26 12:30:20.915 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 4; name: RENAME (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing/10/d75d82dade047ed29dc5240077be9d]
+Sept-26 12:30:20.919 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 3; name: RENAME (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowLaunchDir-Testing/0a/d43323cb437c3281e1e6d0f132f486]
+Sept-26 12:30:20.929 [TaskFinalizer-3] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=192; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 12:30:20.931 [main] DEBUG nextflow.Session - Session await > all processes finished
+Sept-26 12:30:21.020 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Sept-26 12:30:21.020 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Sept-26 12:30:21.022 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+Sept-26 12:30:21.022 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Sept-26 12:30:21.029 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=4; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=13.4s; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=2; peakCpus=2; peakMemory=16 GB; ]
+Sept-26 12:30:21.154 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Sept-26 12:30:21.168 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Sept-26 12:30:21.168 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye
