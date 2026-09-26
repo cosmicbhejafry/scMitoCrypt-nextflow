@@ -207,6 +207,30 @@ process VARIANT_CALL {
     """
 }
 
+process VARIANT_CONCAT {
+    tag "${sample}"
+    publishDir "${params.outdir}/variants", mode: 'copy', saveAs: { fn -> file(fn).name }
+
+    input:
+    tuple val(sample), path(variants_dir)
+
+    output:
+    tuple val(sample), path("concat/*.pq", arity: '3'), emit: pqs_list
+
+    script:
+    // per-cell variant files → 3 per-sample parquet files
+    """
+    mkdir concat
+    concatenator.py -inputDir ${variants_dir} -outputDir concat -saveName ${sample}
+    """
+
+    stub:
+    """
+    mkdir concat
+    touch concat/${sample}_Depth.pq concat/${sample}_CoverageUnfiltered.pq concat/${sample}_VariantsUnfiltered.pq
+    """
+}
+
 workflow {
 
     // read the sample, srr pairs (with optional extra args to introduce manual stops -- TODO)
@@ -218,7 +242,6 @@ workflow {
 
     // download the srrs 
     DOWNLOAD(srrs)
-    DOWNLOAD.out.view() // comment out after testing
     DOWNLOAD.out.subscribe { sample, srr, files ->
         log.info "[DOWNLOAD] ${sample}/${srr}: ${files.size()} fastq files"
     }
@@ -236,21 +259,22 @@ workflow {
 
     // rename srrs per sample in the 10x output
     RENAME(per_sample)    
-    RENAME.out.fastq_dir.view()
     RENAME.out.fastq_dir.subscribe { sample, dir -> log.info "[RENAME] ${sample} done" }
 
     // run aligner on renamed files    
     CELLRANGER_COUNT(RENAME.out.fastq_dir, file(params.transcriptome))
-    CELLRANGER_COUNT.out.outs.view()
     CELLRANGER_COUNT.out.outs.subscribe { sample, outs -> log.info "[CELLRANGER] ${sample} → ${outs}" }
 
     // split output bam files
     SPLIT_BAM(CELLRANGER_COUNT.out.outs)
-    SPLIT_BAM.out.split_dir.view()
+    SPLIT_BAM.out.split_dir.subscribe { sample, split -> log.info "[SPLIT_BAM] ${sample} → ${split}" }
 
     // call per-cell variants 
     VARIANT_CALL(SPLIT_BAM.out.split_dir,file(params.genome_fasta),file("${params.genome_fasta}.fai"))
-    VARIANT_CALL.out.variants.view()
+    VARIANT_CALL.out.variants.subscribe { sample, variants -> log.info "[VARIANT_CALL] ${sample} → ${variants}" }
 
     // concatenate per-cell variants
+    VARIANT_CONCAT(VARIANT_CALL.out.variants)
+    VARIANT_CONCAT.out.pqs_list.subscribe { sample, pqs_list -> log.info "[VARIANT_CONCAT] ${sample} → ${pqs_list}" }
+
 }
