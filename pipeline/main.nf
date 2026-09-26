@@ -12,11 +12,16 @@ process DOWNLOAD {
     // require at least 2 fastq's to be downloaded per SRR
 
     script:
+    def dl = params.max_spots
+        ? "fastq-dump --gzip --split-files --outdir . -X ${params.max_spots} ${srr}"
+        : """
+          prefetch ${srr} --force all --max-size 150G --output-directory .
+          vdb-validate ${srr}/${srr}.sra
+          fastq-dump --gzip --split-files --outdir . ${srr}/${srr}.sra
+          rm -rf ${srr}
+          """
     """
-    prefetch ${srr} --force all --max-size 150G --output-directory .
-    vdb-validate ${srr}/${srr}.sra
-    fastq-dump --gzip --split-files --outdir . ${params.max_spots ? "-X ${params.max_spots}" : ''} ${srr}/${srr}.sra 
-    rm -rf ${srr}
+    ${dl}
 
     for f in ${srr}_*.fastq.gz; do
         if [ -z "\$(zcat "\$f" | head -1)" ]; then
@@ -25,6 +30,11 @@ process DOWNLOAD {
         fi
     done
     """
+
+    // prefetch ${srr} --force all --max-size 150G --output-directory .
+    // vdb-validate ${srr}/${srr}.sra
+    // fastq-dump --gzip --split-files --outdir . ${params.max_spots ? "-X ${params.max_spots}" : ''} ${srr}/${srr}.sra 
+    // rm -rf ${srr}
     // might need to modify vdb-validate to .sra* incase .sralite files come up, or modify vdb-config
     // the last loop essentially checks if each fastq is non empty / raises an error if any are empty
 
@@ -47,7 +57,7 @@ process DOWNLOAD {
 
        script:
        """
-       rename_10x.py --sample ${sample} --srrs ${srrs.join(',')} \\
+       rename10xFastq.py --sample ${sample} --srrs ${srrs.join(',')} \\
            --outdir renamed --report ${sample}_rename.tsv ${fastqs}
        """
 
@@ -83,5 +93,3 @@ workflow {
     
     RENAME.out.fastq_dir.view()
 }
-
-// beforeScript = 'eval "$(~/anaconda3/bin/conda shell.bash hook)"'

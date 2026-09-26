@@ -1,1 +1,33 @@
-./nextflowLaunchDir-Testing/*
+# ---- Nextflow internals ----
+.nextflow/
+.nextflow.log*
+work/
+
+# ---- PBS job output ----
+*.o[0-9]*
+*.e[0-9]*
+
+# ---- Large data (excluded everywhere, including results/) ----
+*.fastq*
+*.fq*
+*.sra*
+*.bam
+*.bai
+*.cram
+*.h5
+*.h5ad
+*.h5mu
+*.mtx.gz
+*.pq
+*.parquet
+
+# ---- Python / Jupyter ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- Editors / OS ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
