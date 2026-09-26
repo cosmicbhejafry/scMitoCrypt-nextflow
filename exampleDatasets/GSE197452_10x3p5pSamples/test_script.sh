@@ -10,4 +10,4 @@ module load Nextflow/25.10.2
 nextflow run ~/scMitoCrypt-nextflow/pipeline/main.nf -profile pbs -c test.config \
     --samplesheet sample_list.csv --max_spots 5000000 \
     --outdir results_test -work-dir "$EPHEMERAL/nf-work/$(basename $PWD)-script/" \
-    -resume
+    -resume -ansi-log false

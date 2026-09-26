@@ -120,7 +120,7 @@ process SPLIT_BAM {
 
     output:
     tuple val(sample), path("split"),                  emit: split_dir
-    tuple val(sample), path("${sample}.mito_sorted.bam*"),    emit: mito_bam     // stays in work/
+    tuple val(sample), path("mito_sorted.bam*"),    emit: mito_bam     // stays in work/
 
     script:
     """
@@ -135,11 +135,9 @@ process SPLIT_BAM {
     # 2. keep reads from called cells only (cells w valid 10x bc's)
     ${params.subsetbam_path} --bam mito_sorted.bam --bam-tag ${params.bam_tag} \\
         --cell-barcodes barcodes.tsv --cores ${task.cpus} --log-level info --out-bam mito_cells.bam
-    samtools index mito_cells.bam
 
     # 3. sort by cell barcode (the split script requires this)
     samtools sort -@ ${task.cpus} -t ${params.bam_tag}:Z -o mito_cells_bc_sorted.bam mito_cells.bam
-    samtools index mito_cells_bc_sorted.bam
 
     # 4. split to one BAM per cell, all stored in dir
     mkdir split
@@ -156,63 +154,56 @@ process SPLIT_BAM {
     stub:
     """
     mkdir split
-    touch split/CB-AAACCTGAGAAACCAT-1.bam split/CB-AAACCTGAGAAACCGC-1.bam
-    touch ${sample}.mito_sorted.bam ${sample}.mito_sorted.bam.bai
+    touch split/CB_AAACCTGAGAAACCAT-1.bam split/CB_AAACCTGAGAAACCGC-1.bam
+    touch split/CB_AAACCTGAGAAACCAT-1.bam.bai split/CB_AAACCTGAGAAACCGC-1.bam.bai
+    touch mito_sorted.bam mito_sorted.bam.bai    
     """
+    // touch ${sample}.mito_sorted.bam ${sample}.mito_sorted.bam.bai
 }
-
-// variantCall() {
-
-//     bam_file=$1
-//     barcode_with_bam=$(basename $bam_file)
-//     CB_barcode=${barcode_with_bam%$BAM_DEDUP_END}
-//     cell_name=${CB_barcode:3:-2}-$RERUN
-
-//     samtools index $bam_file
-
-//     python3 $VARIANTCALLER -bam_file_name $bam_file \
-//     -mito_file $REFLOC -save_dir $TEMP_VARIANT_SAVE \
-//     -cell_id $cell_name -sample_id $SAMPLE_NAME \
-//     -donor_id $DONOR_ID \
-//     -min_base_qual $MIN_BASE_QUAL -min_map_qual $MIN_MAP_QUAL \
-//     -flank $FLANK \
-//     -min_depth $MIN_DEPTH \
-//     -min_hf $MIN_HF -mito_name $MITO_NAME -umi_tag $BARCODE_TAG
-
-// }
 
 process VARIANT_CALL {
     tag "${sample}"
 
     input:
     tuple val(sample), path(split_dir)
+    path mito_fasta
+    path mito_fai
 
     output:
     tuple val(sample), path("variants"), emit: variants
 
     script:
+    // cellid = {barcode}_{sample}, e.g. AAACCTGAGAAACCAT-1_GSM6297378
+    // consensus UMI calling happens inside
+    // IF GSMS ARE DONOR-MULTIPLEXED THE BARCODES NEED TO BE MODIFIED DOWNSTREAM using a barcode-donor demultiplexing map -- we can add functionality for this later
     """
     mkdir variants
 
     call_cell() {
         bam=\$1
-        bc=\$(basename "\$bam" .bam)      # TODO: strip any prefix the split script adds
+        fname=\$(basename "\$bam" .bam)     # e.g. CB_AAACCTGAGAAACCAT-1
+        bc=\${fname#${params.bam_tag}_}     # AAACCTGAGAAACCAT-1   (adjust to the split script's real prefix)
+        cellid="\${bc}_${sample}"
+
         mitoVariantCaller_UMI.py -bam_file_name "\$bam" \\
-            -mito_file ${params.mito_fasta} -save_dir variants \\
-            -cell_id "${sample}_\${bc}" -sample_id ${sample} -donor_id ${sample} \\
+            -mito_file ${mito_fasta} -save_dir variants \\
+            -cell_id "\$cellid" -sample_id ${sample} -donor_id ${sample} \\
             -min_base_qual ${params.min_base_qual} -min_map_qual ${params.min_map_qual} \\
             -flank ${params.flank} -min_depth ${params.min_depth} -min_hf ${params.min_hf} \\
             -mito_name ${params.mito_name} -umi_tag ${params.umi_tag}
     }
     export -f call_cell
 
-    find -L ${split_dir} -name '*.bam' | parallel -j ${task.cpus} --halt now,fail=1 call_cell
+    find -L ${split_dir} -name '*.bam' | parallel -j ${task.cpus} call_cell    
     """
+    // might need to make the parallel variant call fault tolerant ?
+    // --halt now,fail=1 --halt if 1 cell fails which is bad
+    // find -L ${split_dir} -name '*.bam' | parallel -j ${task.cpus} --joblog variants/joblog.tsv call_cell
 
     stub:
     """
     mkdir variants
-    touch variants/stub_cell.tsv
+    touch variants/stub_cell.csv
     """
 }
 
@@ -228,22 +219,38 @@ workflow {
     // download the srrs 
     DOWNLOAD(srrs)
     DOWNLOAD.out.view() // comment out after testing
-
+    DOWNLOAD.out.subscribe { sample, srr, files ->
+        log.info "[DOWNLOAD] ${sample}/${srr}: ${files.size()} fastq files"
+    }
+    
     // group srs per sample 
-    per_sample = DOWNLOAD.out.groupTuple()
-        .map { sample, srr_list, files -> tuple(sample, srr_list, files.flatten()) }
+
+    // sort it to keep rename's input in order across different runs
+    per_sample = DOWNLOAD.out
+            .groupTuple()
+            .map { sample, srr_list, files ->
+                tuple(sample, srr_list.sort(), files.flatten().sort { it.name })
+            }
 
     per_sample.view()
 
     // rename srrs per sample in the 10x output
     RENAME(per_sample)    
     RENAME.out.fastq_dir.view()
+    RENAME.out.fastq_dir.subscribe { sample, dir -> log.info "[RENAME] ${sample} done" }
 
     // run aligner on renamed files    
     CELLRANGER_COUNT(RENAME.out.fastq_dir, file(params.transcriptome))
     CELLRANGER_COUNT.out.outs.view()
+    CELLRANGER_COUNT.out.outs.subscribe { sample, outs -> log.info "[CELLRANGER] ${sample} → ${outs}" }
 
     // split output bam files
     SPLIT_BAM(CELLRANGER_COUNT.out.outs)
     SPLIT_BAM.out.split_dir.view()
+
+    // call per-cell variants 
+    VARIANT_CALL(SPLIT_BAM.out.split_dir,file(params.genome_fasta),file("${params.genome_fasta}.fai"))
+    VARIANT_CALL.out.variants.view()
+
+    // concatenate per-cell variants
 }
