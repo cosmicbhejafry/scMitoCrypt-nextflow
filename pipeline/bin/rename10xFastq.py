@@ -55,6 +55,8 @@ def classify(srr, lengths):
     # parse the lengths for read files now
     assert len(non_index_files)==2
 
+    # https://kb.10xgenomics.com/s/article/115004506263-What-is-a-barcode-inclusion-list-formerly-barcode-whitelist
+    
     r1, r2 = sorted(non_index_files, key=lambda f: lengths[f])
     if lengths[r1] == lengths[r2]:
         fail(srr, lengths, "R1/R2 same length; need to match fles wth 10x barcodes to find R1")

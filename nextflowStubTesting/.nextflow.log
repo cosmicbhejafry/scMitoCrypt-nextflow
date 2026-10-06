@@ -1,141 +1,154 @@
-Sept-26 20:03:04.263 [main] DEBUG nextflow.cli.Launcher - $> nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -profile local -stub --outdir results_stub -work-dir /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting -ansi-log false
-Sept-26 20:03:04.344 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.2
-Sept-26 20:03:04.360 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/rds/general/user/hpj22/home/.nextflow/plugins; core-plugins: nf-amazon@3.4.2,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.3,nf-wave@1.16.1
-Sept-26 20:03:04.398 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
-Sept-26 20:03:04.398 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
-Sept-26 20:03:04.401 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
-Sept-26 20:03:04.413 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
-Sept-26 20:03:04.554 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
-Sept-26 20:03:04.578 [main] DEBUG nextflow.config.ConfigBuilder - Found config base: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
-Sept-26 20:03:04.580 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
-Sept-26 20:03:04.601 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `local`
-Sept-26 20:03:05.027 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [pbs, local]
-Sept-26 20:03:05.051 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
-Sept-26 20:03:05.051 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
-Sept-26 20:03:05.063 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /rds/general/user/hpj22/home/.nextflow/secrets/store.json
-Sept-26 20:03:05.065 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@341b13a8] - activable => nextflow.secret.LocalSecretsProvider@341b13a8
-Sept-26 20:03:05.070 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 by global default
-Sept-26 20:03:05.084 [main] INFO  nextflow.cli.CmdRun - Launching `/rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf` [sad_leibniz] DSL2 - revision: f399a5561d
-Sept-26 20:03:05.121 [main] DEBUG nextflow.Session - Session UUID: 2c4ab776-95f0-4d2a-96cd-6166fbe77709
-Sept-26 20:03:05.121 [main] DEBUG nextflow.Session - Run name: sad_leibniz
-Sept-26 20:03:05.122 [main] DEBUG nextflow.Session - Executor pool size: 8
-Sept-26 20:03:05.128 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
-Sept-26 20:03:05.132 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
-Sept-26 20:03:05.161 [main] DEBUG nextflow.cli.CmdRun - 
+Sept-26 22:24:43.808 [main] DEBUG nextflow.cli.Launcher - $> nextflow run /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf -profile local -stub --outdir results_stub -work-dir /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting -ansi-log false
+Sept-26 22:24:43.932 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.2
+Sept-26 22:24:43.949 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/rds/general/user/hpj22/home/.nextflow/plugins; core-plugins: nf-amazon@3.4.2,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.3,nf-wave@1.16.1
+Sept-26 22:24:43.985 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Sept-26 22:24:43.985 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Sept-26 22:24:43.988 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Sept-26 22:24:44.012 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Sept-26 22:24:44.145 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Sept-26 22:24:44.168 [main] DEBUG nextflow.config.ConfigBuilder - Found config base: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
+Sept-26 22:24:44.171 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/nextflow.config
+Sept-26 22:24:44.192 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `local`
+Sept-26 22:24:44.629 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [pbs, local]
+Sept-26 22:24:44.654 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Sept-26 22:24:44.654 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Sept-26 22:24:44.666 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /rds/general/user/hpj22/home/.nextflow/secrets/store.json
+Sept-26 22:24:44.668 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@45e9b12d] - activable => nextflow.secret.LocalSecretsProvider@45e9b12d
+Sept-26 22:24:44.673 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 by global default
+Sept-26 22:24:44.689 [main] INFO  nextflow.cli.CmdRun - Launching `/rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf` [prickly_khorana] DSL2 - revision: 2c210bc459
+Sept-26 22:24:44.729 [main] DEBUG nextflow.Session - Session UUID: df8b4d65-285f-430b-aff3-d8b658d903de
+Sept-26 22:24:44.730 [main] DEBUG nextflow.Session - Run name: prickly_khorana
+Sept-26 22:24:44.730 [main] DEBUG nextflow.Session - Executor pool size: 8
+Sept-26 22:24:44.737 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Sept-26 22:24:44.741 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 22:24:44.770 [main] DEBUG nextflow.cli.CmdRun - 
   Version: 25.10.2 build 10555
   Created: 28-11-2025 19:24 UTC (19:24 BST)
   System: Linux 4.18.0-553.76.1.el8_10.x86_64
   Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 25+36-LTS
   Encoding: UTF-8 (UTF-8)
-  Process: 208756@login-bi [2a0c:5bc0:89:a11:ba3f:d2ff:fe69:c0b6]
-  CPUs: 8 - Mem: 32 GB (22.2 GB) - Swap: 0 (0)
-Sept-26 20:03:05.187 [main] DEBUG nextflow.Session - Work-dir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting [gpfs]
-Sept-26 20:03:05.212 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
-Sept-26 20:03:05.219 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
-Sept-26 20:03:05.222 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
-Sept-26 20:03:05.269 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
-Sept-26 20:03:05.276 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 9; maxThreads: 1000
-Sept-26 20:03:05.341 [main] DEBUG nextflow.Session - Session start
-Sept-26 20:03:05.890 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
-Sept-26 20:03:06.050 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:DOWNLOAD` matches process DOWNLOAD
-Sept-26 20:03:06.059 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.059 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.066 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
-Sept-26 20:03:06.072 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=8; memory=32 GB; capacity=8; pollInterval=100ms; dumpInterval=5m
-Sept-26 20:03:06.073 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
-Sept-26 20:03:06.091 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'DOWNLOAD': maxForks=4; fair=false; array=0
-Sept-26 20:03:06.120 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:RENAME` matches process RENAME
-Sept-26 20:03:06.121 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.121 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.122 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'RENAME': maxForks=0; fair=false; array=0
-Sept-26 20:03:06.130 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:CELLRANGER_COUNT` matches process CELLRANGER_COUNT
-Sept-26 20:03:06.132 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.132 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.132 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'CELLRANGER_COUNT': maxForks=0; fair=false; array=0
-Sept-26 20:03:06.137 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:SPLIT_BAM` matches process SPLIT_BAM
-Sept-26 20:03:06.138 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.138 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.138 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'SPLIT_BAM': maxForks=0; fair=false; array=0
-Sept-26 20:03:06.142 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:VARIANT_CALL` matches process VARIANT_CALL
-Sept-26 20:03:06.143 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.143 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.143 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'VARIANT_CALL': maxForks=0; fair=false; array=0
-Sept-26 20:03:06.147 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:VARIANT_CONCAT` matches process VARIANT_CONCAT
-Sept-26 20:03:06.147 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
-Sept-26 20:03:06.147 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
-Sept-26 20:03:06.148 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'VARIANT_CONCAT': maxForks=0; fair=false; array=0
-Sept-26 20:03:06.150 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: RENAME, CELLRANGER_COUNT, VARIANT_CALL, VARIANT_CONCAT, DOWNLOAD, SPLIT_BAM
-Sept-26 20:03:06.152 [main] DEBUG nextflow.Session - Igniting dataflow network (7)
-Sept-26 20:03:06.156 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > DOWNLOAD
-Sept-26 20:03:06.157 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RENAME
-Sept-26 20:03:06.157 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CELLRANGER_COUNT
-Sept-26 20:03:06.157 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > SPLIT_BAM
-Sept-26 20:03:06.157 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > VARIANT_CALL
-Sept-26 20:03:06.157 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > VARIANT_CONCAT
-Sept-26 20:03:06.157 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
-  Script_73dbbedde0263816: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf
-Sept-26 20:03:06.157 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
-Sept-26 20:03:06.157 [main] DEBUG nextflow.Session - Session await
-Sept-26 20:03:06.317 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:06.319 [Task submitter] INFO  nextflow.Session - [21/b8f77f] Submitted process > DOWNLOAD (GSM6297378:SRR20002551)
-Sept-26 20:03:06.326 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:06.327 [Task submitter] INFO  nextflow.Session - [fa/df6f49] Submitted process > DOWNLOAD (GSM6297380:SRR20002548)
-Sept-26 20:03:06.332 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:06.332 [Task submitter] INFO  nextflow.Session - [76/6b95db] Submitted process > DOWNLOAD (GSM6297380:SRR20002549)
-Sept-26 20:03:13.812 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 2; name: DOWNLOAD (GSM6297380:SRR20002548); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/fa/df6f4998fdfe4680dacd34d75f1e60]
-Sept-26 20:03:13.812 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
-Sept-26 20:03:13.815 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 3; name: DOWNLOAD (GSM6297380:SRR20002549); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/76/6b95dbc13da882dce5173916192dab]
-Sept-26 20:03:13.829 [Actor Thread 4] INFO  nextflow.Nextflow - [DOWNLOAD] GSM6297380/SRR20002548: 3 fastq files
-Sept-26 20:03:13.830 [Actor Thread 4] INFO  nextflow.Nextflow - [DOWNLOAD] GSM6297380/SRR20002549: 3 fastq files
-Sept-26 20:03:13.830 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: DOWNLOAD (GSM6297378:SRR20002551); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/21/b8f77f174542a434c0935313bcb040]
-Sept-26 20:03:13.832 [Actor Thread 4] INFO  nextflow.Nextflow - [DOWNLOAD] GSM6297378/SRR20002551: 3 fastq files
-Sept-26 20:03:13.856 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:13.856 [Task submitter] INFO  nextflow.Session - [77/d338c6] Submitted process > RENAME (GSM6297378)
-Sept-26 20:03:13.861 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:13.861 [Task submitter] INFO  nextflow.Session - [ed/977bdd] Submitted process > RENAME (GSM6297380)
-Sept-26 20:03:16.686 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 5; name: RENAME (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/77/d338c68f295bb3f70d1271ce08af4b]
-Sept-26 20:03:16.690 [Actor Thread 3] INFO  nextflow.Nextflow - [RENAME] GSM6297378 done
-Sept-26 20:03:16.694 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 4; name: RENAME (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/ed/977bdd5d66989db852e11334b456cb]
-Sept-26 20:03:16.696 [Actor Thread 3] INFO  nextflow.Nextflow - [RENAME] GSM6297380 done
-Sept-26 20:03:16.700 [TaskFinalizer-4] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
-Sept-26 20:03:16.702 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:16.702 [Task submitter] INFO  nextflow.Session - [f2/95db63] Submitted process > CELLRANGER_COUNT (GSM6297378)
-Sept-26 20:03:16.706 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:16.707 [Task submitter] INFO  nextflow.Session - [7b/a31d0a] Submitted process > CELLRANGER_COUNT (GSM6297380)
-Sept-26 20:03:16.751 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 6; name: CELLRANGER_COUNT (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/f2/95db631dbde7bf1d7db020f6d7344d]
-Sept-26 20:03:16.753 [Actor Thread 6] INFO  nextflow.Nextflow - [CELLRANGER] GSM6297378 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/f2/95db631dbde7bf1d7db020f6d7344d/GSM6297378/outs
-Sept-26 20:03:16.754 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 7; name: CELLRANGER_COUNT (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/a31d0a8d7b79e1978984b8afb87284]
-Sept-26 20:03:16.756 [Actor Thread 2] INFO  nextflow.Nextflow - [CELLRANGER] GSM6297380 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/a31d0a8d7b79e1978984b8afb87284/GSM6297380/outs
-Sept-26 20:03:16.775 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:16.776 [Task submitter] INFO  nextflow.Session - [32/b27ad7] Submitted process > SPLIT_BAM (GSM6297380)
-Sept-26 20:03:16.779 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:16.779 [Task submitter] INFO  nextflow.Session - [7c/13266d] Submitted process > SPLIT_BAM (GSM6297378)
-Sept-26 20:03:22.929 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 9; name: SPLIT_BAM (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/32/b27ad7d2faac3838a9ec5739f6b1d5]
-Sept-26 20:03:22.933 [Actor Thread 7] INFO  nextflow.Nextflow - [SPLIT_BAM] GSM6297380 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/32/b27ad7d2faac3838a9ec5739f6b1d5/split
-Sept-26 20:03:22.934 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 8; name: SPLIT_BAM (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7c/13266dbdaf91157f2afb568d7de659]
-Sept-26 20:03:22.937 [Actor Thread 7] INFO  nextflow.Nextflow - [SPLIT_BAM] GSM6297378 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7c/13266dbdaf91157f2afb568d7de659/split
-Sept-26 20:03:22.971 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:22.971 [Task submitter] INFO  nextflow.Session - [9d/f959d0] Submitted process > VARIANT_CALL (GSM6297378)
-Sept-26 20:03:22.974 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:22.974 [Task submitter] INFO  nextflow.Session - [0b/8580b7] Submitted process > VARIANT_CALL (GSM6297380)
-Sept-26 20:03:27.237 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 10; name: VARIANT_CALL (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/0b/8580b74dee9a31966e39d641991b9e]
-Sept-26 20:03:27.239 [Actor Thread 9] INFO  nextflow.Nextflow - [VARIANT_CALL] GSM6297380 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/0b/8580b74dee9a31966e39d641991b9e/variants
-Sept-26 20:03:27.252 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:27.252 [Task submitter] INFO  nextflow.Session - [3a/edfcb6] Submitted process > VARIANT_CONCAT (GSM6297380)
-Sept-26 20:03:27.283 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 11; name: VARIANT_CALL (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/9d/f959d0b3e9cf3fca41541a1beb5ba3]
-Sept-26 20:03:27.285 [Actor Thread 6] INFO  nextflow.Nextflow - [VARIANT_CALL] GSM6297378 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/9d/f959d0b3e9cf3fca41541a1beb5ba3/variants
-Sept-26 20:03:27.293 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
-Sept-26 20:03:27.293 [Task submitter] INFO  nextflow.Session - [ec/85496b] Submitted process > VARIANT_CONCAT (GSM6297378)
-Sept-26 20:03:30.290 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 12; name: VARIANT_CONCAT (GSM6297380); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/3a/edfcb699329baf3ddd255e8e870162]
-Sept-26 20:03:30.294 [Actor Thread 9] INFO  nextflow.Nextflow - [VARIANT_CONCAT] GSM6297380 → [/rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/3a/edfcb699329baf3ddd255e8e870162/concat/GSM6297380_CoverageUnfiltered.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/3a/edfcb699329baf3ddd255e8e870162/concat/GSM6297380_Depth.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/3a/edfcb699329baf3ddd255e8e870162/concat/GSM6297380_VariantsUnfiltered.pq]
-Sept-26 20:03:30.331 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 13; name: VARIANT_CONCAT (GSM6297378); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/ec/85496bb92dfddf0d6ceec6c591240e]
-Sept-26 20:03:30.334 [Actor Thread 9] INFO  nextflow.Nextflow - [VARIANT_CONCAT] GSM6297378 → [/rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/ec/85496bb92dfddf0d6ceec6c591240e/concat/GSM6297378_CoverageUnfiltered.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/ec/85496bb92dfddf0d6ceec6c591240e/concat/GSM6297378_Depth.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/ec/85496bb92dfddf0d6ceec6c591240e/concat/GSM6297378_VariantsUnfiltered.pq]
-Sept-26 20:03:30.336 [main] DEBUG nextflow.Session - Session await > all processes finished
-Sept-26 20:03:30.432 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
-Sept-26 20:03:30.432 [main] DEBUG nextflow.Session - Session await > all barriers passed
-Sept-26 20:03:30.434 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
-Sept-26 20:03:30.434 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
-Sept-26 20:03:30.442 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=13; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=2m 2s; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=3; peakCpus=8; peakMemory=32 GB; ]
-Sept-26 20:03:30.448 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
-Sept-26 20:03:30.472 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
-Sept-26 20:03:30.473 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye
+  Process: 639026@login-bi [2a0c:5bc0:89:a11:ba3f:d2ff:fe69:c0b6]
+  CPUs: 8 - Mem: 32 GB (22.1 GB) - Swap: 0 (0)
+Sept-26 22:24:44.805 [main] DEBUG nextflow.Session - Work-dir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting [gpfs]
+Sept-26 22:24:44.839 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Sept-26 22:24:44.846 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Sept-26 22:24:44.848 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Sept-26 22:24:44.895 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Sept-26 22:24:44.903 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 9; maxThreads: 1000
+Sept-26 22:24:44.971 [main] DEBUG nextflow.Session - Session start
+Sept-26 22:24:45.606 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Sept-26 22:24:45.790 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:DOWNLOAD` matches process DOWNLOAD
+Sept-26 22:24:45.800 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.800 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.808 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Sept-26 22:24:45.815 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=8; memory=32 GB; capacity=8; pollInterval=100ms; dumpInterval=5m
+Sept-26 22:24:45.816 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Sept-26 22:24:45.844 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'DOWNLOAD': maxForks=4; fair=false; array=0
+Sept-26 22:24:45.879 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:RENAME` matches process RENAME
+Sept-26 22:24:45.880 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.880 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.881 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'RENAME': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.890 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:CELLRANGER_COUNT` matches process CELLRANGER_COUNT
+Sept-26 22:24:45.892 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.892 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.893 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'CELLRANGER_COUNT': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.907 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:CELLRANGER_AGGR` matches process CELLRANGER_AGGR
+Sept-26 22:24:45.908 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.908 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.909 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'CELLRANGER_AGGR': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.913 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:SPLIT_BAM` matches process SPLIT_BAM
+Sept-26 22:24:45.915 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.915 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.915 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'SPLIT_BAM': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.920 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:VARIANT_CALL` matches process VARIANT_CALL
+Sept-26 22:24:45.921 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.921 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.921 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'VARIANT_CALL': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.924 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:VARIANT_CONCAT` matches process VARIANT_CONCAT
+Sept-26 22:24:45.925 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Sept-26 22:24:45.926 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Sept-26 22:24:45.926 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'VARIANT_CONCAT': maxForks=0; fair=false; array=0
+Sept-26 22:24:45.928 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: RENAME, CELLRANGER_COUNT, VARIANT_CALL, VARIANT_CONCAT, DOWNLOAD, CELLRANGER_AGGR, SPLIT_BAM
+Sept-26 22:24:45.931 [main] DEBUG nextflow.Session - Igniting dataflow network (8)
+Sept-26 22:24:45.935 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > DOWNLOAD
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RENAME
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CELLRANGER_COUNT
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CELLRANGER_AGGR
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > SPLIT_BAM
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > VARIANT_CALL
+Sept-26 22:24:45.936 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > VARIANT_CONCAT
+Sept-26 22:24:45.936 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_c92bb5d9faea5445: /rds/general/user/hpj22/home/scMitoCrypt-nextflow/pipeline/main.nf
+Sept-26 22:24:45.936 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Sept-26 22:24:45.936 [main] DEBUG nextflow.Session - Session await
+Sept-26 22:24:46.096 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:46.097 [Task submitter] INFO  nextflow.Session - [e5/963f1f] Submitted process > DOWNLOAD (sample1:SRR20002551)
+Sept-26 22:24:46.104 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:46.105 [Task submitter] INFO  nextflow.Session - [8e/56dc44] Submitted process > DOWNLOAD (sample2:SRR20002550)
+Sept-26 22:24:46.109 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:46.109 [Task submitter] INFO  nextflow.Session - [c1/64d7d0] Submitted process > DOWNLOAD (sample2:SRR20002548)
+Sept-26 22:24:46.113 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:46.114 [Task submitter] INFO  nextflow.Session - [09/3dc1dc] Submitted process > DOWNLOAD (sample2:SRR20002549)
+Sept-26 22:24:54.837 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: DOWNLOAD (sample1:SRR20002551); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/e5/963f1f01285540438dd55f760bd018]
+Sept-26 22:24:54.838 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 22:24:54.840 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 4; name: DOWNLOAD (sample2:SRR20002550); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/8e/56dc44e8ae713eb55baf74622330d1]
+Sept-26 22:24:54.840 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 2; name: DOWNLOAD (sample2:SRR20002548); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/c1/64d7d0ddef23c566225ee3d867ff28]
+Sept-26 22:24:54.841 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 3; name: DOWNLOAD (sample2:SRR20002549); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/09/3dc1dcc8a4ab98b694d7d4d34de001]
+Sept-26 22:24:54.858 [Actor Thread 3] INFO  nextflow.Nextflow - [DOWNLOAD] sample2/SRR20002549: 3 fastq files
+Sept-26 22:24:54.858 [Actor Thread 3] INFO  nextflow.Nextflow - [DOWNLOAD] sample1/SRR20002551: 3 fastq files
+Sept-26 22:24:54.858 [Actor Thread 3] INFO  nextflow.Nextflow - [DOWNLOAD] sample2/SRR20002548: 3 fastq files
+Sept-26 22:24:54.858 [Actor Thread 3] INFO  nextflow.Nextflow - [DOWNLOAD] sample2/SRR20002550: 3 fastq files
+Sept-26 22:24:54.882 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:54.883 [Task submitter] INFO  nextflow.Session - [08/09fa81] Submitted process > RENAME (sample2)
+Sept-26 22:24:54.886 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:54.886 [Task submitter] INFO  nextflow.Session - [f8/3930f1] Submitted process > RENAME (sample1)
+Sept-26 22:24:57.948 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 6; name: RENAME (sample1); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/f8/3930f14a7649fe2eee75587ba8e3f2]
+Sept-26 22:24:57.952 [Actor Thread 5] INFO  nextflow.Nextflow - [RENAME] sample1 done
+Sept-26 22:24:57.963 [TaskFinalizer-5] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Sept-26 22:24:57.970 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:57.970 [Task submitter] INFO  nextflow.Session - [95/fce7f7] Submitted process > CELLRANGER_COUNT (sample1)
+Sept-26 22:24:57.972 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 5; name: RENAME (sample2); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/08/09fa81461eecc3696aad6d3855c8f1]
+Sept-26 22:24:57.974 [Actor Thread 5] INFO  nextflow.Nextflow - [RENAME] sample2 done
+Sept-26 22:24:57.982 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:57.983 [Task submitter] INFO  nextflow.Session - [1b/7c9aa2] Submitted process > CELLRANGER_COUNT (sample2)
+Sept-26 22:24:58.019 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 7; name: CELLRANGER_COUNT (sample1); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/95/fce7f7fbda343bf30181312fcd7188]
+Sept-26 22:24:58.021 [Actor Thread 5] INFO  nextflow.Nextflow - [CELLRANGER_COUNT] sample1 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/95/fce7f7fbda343bf30181312fcd7188/sample1/outs
+Sept-26 22:24:58.031 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 8; name: CELLRANGER_COUNT (sample2); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/1b/7c9aa2006c3557292c7a1b55c5aa35]
+Sept-26 22:24:58.033 [Actor Thread 9] INFO  nextflow.Nextflow - [CELLRANGER_COUNT] sample2 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/1b/7c9aa2006c3557292c7a1b55c5aa35/sample2/outs
+Sept-26 22:24:58.042 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:58.042 [Task submitter] INFO  nextflow.Session - [84/09cc47] Submitted process > SPLIT_BAM (sample1)
+Sept-26 22:24:58.045 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:24:58.045 [Task submitter] INFO  nextflow.Session - [cc/214b82] Submitted process > SPLIT_BAM (sample2)
+Sept-26 22:25:04.335 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 10; name: SPLIT_BAM (sample2); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/cc/214b82a30fc19a864c9f9040a6e3c3]
+Sept-26 22:25:04.339 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:25:04.340 [Task submitter] INFO  nextflow.Session - [58/eb7b09] Submitted process > CELLRANGER_AGGR
+Sept-26 22:25:04.340 [Actor Thread 7] INFO  nextflow.Nextflow - [SPLIT_BAM] sample2 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/cc/214b82a30fc19a864c9f9040a6e3c3/split
+Sept-26 22:25:04.345 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 9; name: SPLIT_BAM (sample1); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/84/09cc47e9e6b4791e9fb86fb1a0c841]
+Sept-26 22:25:04.349 [Actor Thread 7] INFO  nextflow.Nextflow - [SPLIT_BAM] sample1 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/84/09cc47e9e6b4791e9fb86fb1a0c841/split
+Sept-26 22:25:04.386 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 11; name: CELLRANGER_AGGR; status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/58/eb7b09b263442c1456698f51c99c46]
+Sept-26 22:25:04.389 [Actor Thread 4] INFO  nextflow.Nextflow - [CELLRANGER_AGGR] → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/58/eb7b09b263442c1456698f51c99c46/aggr/outs
+Sept-26 22:25:04.390 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:25:04.391 [Task submitter] INFO  nextflow.Session - [91/7b475a] Submitted process > VARIANT_CALL (sample1)
+Sept-26 22:25:04.394 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:25:04.394 [Task submitter] INFO  nextflow.Session - [f2/6d78fc] Submitted process > VARIANT_CALL (sample2)
+Sept-26 22:25:08.853 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 12; name: VARIANT_CALL (sample2); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/f2/6d78fcb25f71e15b97d149aaccd6ed]
+Sept-26 22:25:08.856 [Actor Thread 3] INFO  nextflow.Nextflow - [VARIANT_CALL] sample2 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/f2/6d78fcb25f71e15b97d149aaccd6ed/variants
+Sept-26 22:25:08.865 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:25:08.866 [Task submitter] INFO  nextflow.Session - [47/d4a9ee] Submitted process > VARIANT_CONCAT (sample2)
+Sept-26 22:25:08.868 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 13; name: VARIANT_CALL (sample1); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/91/7b475a16b9d31ef00781dd19e8d7a7]
+Sept-26 22:25:08.870 [Actor Thread 1] INFO  nextflow.Nextflow - [VARIANT_CALL] sample1 → /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/91/7b475a16b9d31ef00781dd19e8d7a7/variants
+Sept-26 22:25:08.878 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Sept-26 22:25:08.878 [Task submitter] INFO  nextflow.Session - [7b/d7c63e] Submitted process > VARIANT_CONCAT (sample1)
+Sept-26 22:25:11.848 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 14; name: VARIANT_CONCAT (sample2); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/47/d4a9eea3b9150dfd491a960d61ec18]
+Sept-26 22:25:11.853 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 15; name: VARIANT_CONCAT (sample1); status: COMPLETED; exit: 0; error: -; workDir: /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/d7c63e5a22f0f755f0c941a735f8f4]
+Sept-26 22:25:11.855 [Actor Thread 3] INFO  nextflow.Nextflow - [VARIANT_CONCAT] sample2 → [/rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/47/d4a9eea3b9150dfd491a960d61ec18/concat/sample2_CoverageUnfiltered.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/47/d4a9eea3b9150dfd491a960d61ec18/concat/sample2_Depth.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/47/d4a9eea3b9150dfd491a960d61ec18/concat/sample2_VariantsUnfiltered.pq]
+Sept-26 22:25:11.855 [Actor Thread 3] INFO  nextflow.Nextflow - [VARIANT_CONCAT] sample1 → [/rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/d7c63e5a22f0f755f0c941a735f8f4/concat/sample1_CoverageUnfiltered.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/d7c63e5a22f0f755f0c941a735f8f4/concat/sample1_Depth.pq, /rds/general/user/hpj22/ephemeral/nf-work/nextflowStubTesting/7b/d7c63e5a22f0f755f0c941a735f8f4/concat/sample1_VariantsUnfiltered.pq]
+Sept-26 22:25:11.858 [main] DEBUG nextflow.Session - Session await > all processes finished
+Sept-26 22:25:11.954 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Sept-26 22:25:11.954 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Sept-26 22:25:11.958 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+Sept-26 22:25:11.963 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Sept-26 22:25:11.974 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=15; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=2m 18s; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=4; peakCpus=8; peakMemory=32 GB; ]
+Sept-26 22:25:11.981 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Sept-26 22:25:12.019 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Sept-26 22:25:12.019 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

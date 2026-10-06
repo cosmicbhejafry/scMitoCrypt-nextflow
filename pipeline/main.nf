@@ -109,6 +109,7 @@ process CELLRANGER_COUNT {
     touch ${sample}/outs/metrics_summary.csv ${sample}/outs/web_summary.html
     touch ${sample}/outs/filtered_feature_bc_matrix/barcodes.tsv.gz
     touch ${sample}/outs/filtered_feature_bc_matrix.h5
+    touch ${sample}/outs/molecule_info.h5
     """
 }
 
@@ -231,6 +232,47 @@ process VARIANT_CONCAT {
     """
 }
 
+process CELLRANGER_AGGR {
+    publishDir "${params.outdir}/cellranger_aggr", mode: 'copy',
+        pattern: "aggr/outs/{web_summary.html,aggregation.csv}",
+        saveAs: { fn -> file(fn).name }
+
+    input:
+    tuple val(samples), path(mol_h5s, stageAs: 'mol_??/molecule_info.h5')
+
+    output:
+    path "aggr/outs", emit: outs
+    path "aggr/outs/web_summary.html"
+    path "aggr/outs/aggregation.csv"
+
+    script:
+    // aggr.csv rows follow the sorted sample order, row N = barcode suffix -N
+    // aggregation.csv (published) is the record of that mapping
+    // replaced the aggr python script with a bash loop
+    """
+    echo "sample_id,molecule_h5" > aggr.csv
+    samples=(${samples.join(' ')})
+    mols=(${mol_h5s.join(' ')})
+    for i in "\${!samples[@]}"; do
+        echo "\${samples[\$i]},\$(readlink -f "\${mols[\$i]}")" >> aggr.csv
+    done
+
+    cellranger aggr \\
+        --id=aggr \\
+        --csv=aggr.csv \\
+        --normalize=${params.cr_aggr_normalize} \\
+        --localcores=${task.cpus} \\
+        --localmem=${task.memory.toGiga() - 4} \\
+        --nosecondary
+    """
+
+    stub:
+    """
+    mkdir -p aggr/outs/count
+    touch aggr/outs/count/filtered_feature_bc_matrix.h5 aggr/outs/web_summary.html aggr/outs/aggregation.csv
+    """
+}
+
 workflow {
 
     // read the sample, srr pairs (with optional extra args to introduce manual stops -- TODO)
@@ -263,7 +305,7 @@ workflow {
 
     // run aligner on renamed files    
     CELLRANGER_COUNT(RENAME.out.fastq_dir, file(params.transcriptome))
-    CELLRANGER_COUNT.out.outs.subscribe { sample, outs -> log.info "[CELLRANGER] ${sample} → ${outs}" }
+    CELLRANGER_COUNT.out.outs.subscribe { sample, outs -> log.info "[CELLRANGER_COUNT] ${sample} → ${outs}" }
 
     // split output bam files
     SPLIT_BAM(CELLRANGER_COUNT.out.outs)
@@ -276,5 +318,13 @@ workflow {
     // concatenate per-cell variants
     VARIANT_CONCAT(VARIANT_CALL.out.variants)
     VARIANT_CONCAT.out.pqs_list.subscribe { sample, pqs_list -> log.info "[VARIANT_CONCAT] ${sample} → ${pqs_list}" }
+
+    // aggregate GEX counts
+    all_mol = CELLRANGER_COUNT.out.outs
+        .map { sample, outs -> tuple(sample, outs.resolve('molecule_info.h5')) }
+        .toSortedList { a, b -> a[0] <=> b[0] }
+
+    CELLRANGER_AGGR(all_mol.map { l -> tuple(l*.get(0), l*.get(1)) })
+    CELLRANGER_AGGR.out.outs.subscribe { it -> log.info "[CELLRANGER_AGGR] → ${it}" }
 
 }
