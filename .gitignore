@@ -31,3 +31,4 @@ __pycache__/
 .vscode/
 .idea/
 *.swp
+fastq-validation*.md
