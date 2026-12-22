@@ -8,7 +8,7 @@ TODO: integrate the mitochondrial feature extraction, variant filtering, GEX qua
 
 - clone and set up the git repo
 - test workflow using `exampleDatasets/GSE197452_10x3p5pSamples/test.config` with the `-stub` flag
-- 
+
 #### set up a new project
 
 - copy the datasetTemplate file to your project: ```cp -r pipeline/datasetTemplate my_project```
